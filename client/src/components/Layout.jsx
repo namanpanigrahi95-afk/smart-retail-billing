@@ -2,6 +2,8 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { BarChart3, Boxes, LogOut, ReceiptText, ScanBarcode, Sparkles, Users } from 'lucide-react';
 import { useAuth } from '../AuthContext';
+import { DEMO } from '../api';
+import { resetDemo } from '../demo/mockServer';
 
 const LINKS = [
   { to: '/dashboard', label: 'Overview', icon: BarChart3, admin: true },
@@ -22,7 +24,7 @@ export default function Layout() {
     <div className="app">
       <header className="topbar">
         <div className="brand">
-          <img src="/logo.svg" alt="" />
+          <img src={import.meta.env.BASE_URL + 'logo.svg'} alt="" />
           <div>
             <strong>Billora</strong>
             <span>Smart Retail Billing</span>
@@ -47,6 +49,12 @@ export default function Layout() {
           </button>
         </div>
       </header>
+      {DEMO && (
+        <div className="demo-bar">
+          <span>Live demo · data is saved in your browser only.</span>
+          <button onClick={async () => { await resetDemo(); window.location.reload(); }}>Reset demo data</button>
+        </div>
+      )}
       <main className="page">
         <Outlet />
       </main>

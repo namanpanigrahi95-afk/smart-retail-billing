@@ -1,7 +1,7 @@
 // AI Insights: asks the backend, which asks Google Gemini (or uses rules if no key is set).
 import { useEffect, useRef, useState } from 'react';
 import { Bot, Lightbulb, PackageSearch, RefreshCw, Send, Snail, Sparkles } from 'lucide-react';
-import { api } from '../api';
+import { api, DEMO } from '../api';
 
 const SUGGESTIONS = ['What should I reorder this week?', 'Which product gives me the best profit?', 'How can I sell more slow items?'];
 
@@ -40,7 +40,7 @@ export default function Insights() {
   return (
     <>
       <div className="page-head">
-        <div><h1><Sparkles size={24} className="saffron-text" /> AI Insights</h1><p className="muted">Your sales and stock from the last 14 days, analysed by Google Gemini</p></div>
+        <div><h1><Sparkles size={24} className="saffron-text" /> AI Insights</h1><p className="muted">Your sales and stock from the last 14 days, analysed by {DEMO ? 'smart rules (live demo)' : 'Google Gemini'}</p></div>
         <button className="btn ghost" onClick={generate} disabled={loading}><RefreshCw size={16} className={loading ? 'spin' : ''} /> {loading ? 'Analysing…' : 'Re-analyse'}</button>
       </div>
 
@@ -51,7 +51,7 @@ export default function Insights() {
           <div className="card ai-summary">
             <Bot size={26} />
             <div>
-              <span className={'pill ' + (data.source === 'gemini' ? '' : 'saffron')}>{data.source === 'gemini' ? 'Powered by Gemini' : 'Smart rules (no AI key set)'}</span>
+              <span className={'pill ' + (data.source === 'gemini' ? '' : 'saffron')}>{data.source === 'gemini' ? 'Powered by Gemini' : (DEMO ? 'Smart rules · live demo' : 'Smart rules (no AI key set)')}</span>
               <p>{data.summary}</p>
               {data.note && <p className="muted small">{data.note}</p>}
             </div>

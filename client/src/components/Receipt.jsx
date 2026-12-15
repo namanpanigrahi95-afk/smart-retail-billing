@@ -26,7 +26,7 @@ export default function Receipt({ bill, onClose }) {
     <Modal title="Bill generated" onClose={onClose}>
       <div className="receipt" id="print-area">
         <div className="r-head">
-          <img src="/logo.svg" alt="" />
+          <img src={import.meta.env.BASE_URL + 'logo.svg'} alt="" />
           <h2>{STORE.name}</h2>
           <p>{STORE.address}</p>
           <p>Ph: {STORE.phone} · GSTIN: {STORE.gstin}</p>

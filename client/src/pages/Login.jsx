@@ -35,7 +35,7 @@ export default function Login() {
     <div className="login">
       <section className="login-hero">
         <div className="brand big">
-          <img src="/logo.svg" alt="" />
+          <img src={import.meta.env.BASE_URL + 'logo.svg'} alt="" />
           <div><strong>Billora</strong><span>Smart Retail Billing</span></div>
         </div>
         <h1>Billing that keeps up with your <em>busiest</em> hour.</h1>
@@ -63,7 +63,7 @@ export default function Login() {
           <div className="input-icon"><Lock size={16} /><input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" required /></div>
           {error && <div className="alert">{error}</div>}
           <button className="btn full" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
-          <p className="small muted center">Demo data resets are safe. Try a sale!</p>
+          <p className="small muted center">Use the demo buttons above and try a sale. Nothing here touches real money.</p>
         </form>
       </section>
     </div>
