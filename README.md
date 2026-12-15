@@ -6,6 +6,8 @@ Cashiers create bills in seconds, stock updates automatically, and owners get a 
 
 > Built by **Naman** for the Hexavora Internship Program (first real-world project).
 
+### 🔗 Live demo: **https://namanpanigrahi95-afk.github.io/smart-retail-billing/**
+
 **Demo logins** (shown on the login page as buttons):
 
 | Role | Email | Password |
@@ -91,7 +93,8 @@ server/                    Express API
   src/middleware/auth.js   requireAuth (JWT) and requireAdmin
   src/services/            billing maths, dashboard stats, Gemini AI
 client/                    React app (Vite)
-  src/api.js               fetch helper that adds the token
+  src/api.js               fetch helper that adds the token (or uses demo mode)
+  src/demo/mockServer.js   in-browser copy of the API for the GitHub Pages demo
   src/AuthContext.jsx      remembers the logged-in user
   src/components/          Layout (top nav), Modal, Receipt
   src/pages/               Login, Dashboard, Billing, Inventory, Sales, Insights, Staff
@@ -110,7 +113,23 @@ npm run dev:server                    # API on http://localhost:5000 (creates de
 npm run dev:client                    # website on http://localhost:5173
 ```
 
-## ☁️ Deploy for free (Render + MongoDB Atlas)
+## 🌐 Two ways Billora runs
+
+| | Live demo (GitHub Pages) | Full version (server) |
+|---|---|---|
+| Where | `namanpanigrahi95-afk.github.io/smart-retail-billing` | Render / any Node.js host |
+| Backend | `client/src/demo/mockServer.js` answers the **same `/api` routes inside the browser** | Express server in `/server` |
+| Database | Browser `localStorage` (each visitor gets their own demo data) | MongoDB Atlas |
+| AI Insights | Rule-based analysis in the browser | Google Gemini API |
+| Deploy | Automatic on every push via `.github/workflows/pages.yml` | `render.yaml` |
+
+GitHub Pages can only host static files (HTML, CSS, JS), so it cannot run Node.js or MongoDB. To give a
+working public demo for free, the React app is built with `VITE_DEMO=true`; then `src/api.js` sends each
+request to the in-browser mock server instead of the network. Because the mock uses the **same URLs, rules
+and JSON shapes** as the real Express API (login, products, bills with GST + stock checks, dashboard, staff,
+logs), none of the pages had to change. Switching back to the real server is just a build without `VITE_DEMO`.
+
+## ☁️ Deploy the full version for free (Render + MongoDB Atlas)
 
 1. **MongoDB Atlas**: create a free M0 cluster, a database user, allow access from `0.0.0.0/0`, and copy the connection string.
 2. **Gemini key**: create a free API key at [aistudio.google.com](https://aistudio.google.com/apikey).
